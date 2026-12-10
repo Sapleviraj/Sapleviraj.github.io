@@ -3,131 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name – Portfolio</title>
-<meta name="description" content="Portfolio of Your Name: selected projects, about, and contact.">
+<title>Your Name – Architecture & Design Portfolio</title>
+<meta name="description" content="Architecture and design portfolio of Your Name: selected projects, drawings and models.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #e8edf1;
-    --ink: #1a2733;
-    --muted: #55667a;
-    --line: #b9c4cf;
-    --accent: #2b57f5;
-    --accent-ink: #ffffff;
-    --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --paper: #e3e5e4;
+    --panel: #f1f2f1;
+    --ink: #1d2226;
+    --muted: #5b666d;
+    --line: #aeb6ba;
+    --accent: #0f6b5c;
+    --font: "Archivo", "Segoe UI", system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #141c24;
-      --ink: #e6ecf2;
-      --muted: #94a5b8;
-      --line: #2c3a48;
-      --accent: #7f9bff;
-      --accent-ink: #101820;
+      --paper: #15191c;
+      --panel: #1d2327;
+      --ink: #e4e8ea;
+      --muted: #8f9ca4;
+      --line: #324047;
+      --accent: #4fc2ad;
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--accent); }
   a:hover { color: var(--accent); }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
-
-  header.top { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
   header.top .name { font-weight: 600; text-decoration: none; }
   nav { display: flex; gap: 24px; }
   nav a { text-decoration: none; color: var(--muted); }
   nav a:hover { color: var(--ink); }
 
-  .hero { padding: 72px 0 88px; }
-  .hero h1 {
-    font-size: clamp(2.6rem, 8vw, 5.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-    margin: 0 0 28px;
-    max-width: 14ch;
-  }
-  .hero p { max-width: 52ch; color: var(--muted); font-size: 1.2rem; margin: 0 0 32px; }
-  .btn {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--accent-ink);
-    padding: 12px 22px;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .btn:hover { color: var(--accent-ink); filter: brightness(1.1); }
+  .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: end; padding: 56px 0 64px; }
+  .hero h1 { font-size: clamp(2.8rem, 9vw, 7rem); line-height: .95; letter-spacing: -0.04em; font-weight: 800; margin: 0; }
+  .hero p { color: var(--muted); font-size: 1.15rem; margin: 0; max-width: 40ch; }
 
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  section > h2 { font-size: 1.5rem; margin: 0 0 28px; letter-spacing: -0.01em; }
-
-  /* Projects: one row per project, click to expand */
-  .projects details { border-bottom: 1px solid var(--line); }
-  .projects summary {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr auto;
-    gap: 16px;
-    align-items: baseline;
-    padding: 20px 0;
-    cursor: pointer;
-    list-style: none;
-  }
-  .projects summary::-webkit-details-marker { display: none; }
-  .projects .year { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .projects .title { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
-  .projects .tags { color: var(--muted); font-size: 0.95rem; text-align: right; }
-  .projects summary:hover .title { color: var(--accent); }
-  .projects .more { padding: 0 0 28px 4.5rem; max-width: 62ch; }
-  .projects .more p { margin: 0 0 14px; }
-  .projects .more .ph {
-    aspect-ratio: 16 / 9;
-    background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 14px);
+  /* Project grid: image first, caption below */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 28px; padding-bottom: 72px; }
+  .tile { all: unset; display: block; cursor: pointer; }
+  .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+  .tile.wide { grid-column: 1 / -1; }
+  .shot {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+    background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 12px), var(--panel);
     border: 1px solid var(--line);
-    display: grid; place-items: center;
-    color: var(--muted); margin-bottom: 14px;
   }
-  .projects details[open] .title { color: var(--accent); }
-  @media (prefers-reduced-motion: no-preference) {
-    .projects details[open] .more { animation: open .25s ease-out; }
-    @keyframes open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-  }
+  .tile.wide .shot { aspect-ratio: 21 / 9; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; }
+  .cap .t { font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .cap .m { color: var(--muted); text-align: right; }
+  .tile:hover .t { color: var(--accent); }
 
+  section.block { border-top: 1px solid var(--line); padding: 56px 0; }
+  section.block > h2 { font-size: 1.5rem; margin: 0 0 28px; letter-spacing: -0.01em; }
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
   .about p { margin: 0 0 16px; max-width: 58ch; }
-  .skills { list-style: none; margin: 0; padding: 0; }
-  .skills li { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
-  .skills span { color: var(--muted); text-align: right; }
+  dl.facts { margin: 0; border-top: 1px solid var(--line); }
+  dl.facts div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0; }
 
-  .contact a.big { font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 600; letter-spacing: -0.02em; }
+  .contact a.big { font-size: clamp(1.6rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.02em; }
   .contact ul { list-style: none; padding: 0; margin: 24px 0 0; display: flex; gap: 24px; flex-wrap: wrap; }
+  footer { padding: 32px 0 56px; color: var(--muted); border-top: 1px solid var(--line); }
 
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
+  /* Project viewer */
+  dialog { width: min(1040px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); background: var(--paper); color: var(--ink); overflow: auto; }
+  dialog::backdrop { background: rgba(10, 14, 16, .65); }
+  .view { display: grid; grid-template-columns: 1.4fr 1fr; }
+  .view .shot { border: 0; border-right: 1px solid var(--line); aspect-ratio: auto; min-height: 360px; }
+  .view .info { padding: 28px; }
+  .view h3 { font-size: 1.8rem; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 16px; }
+  .view .desc { margin: 0 0 24px; }
+  .close { position: sticky; top: 0; float: right; margin: 12px; z-index: 2; background: var(--ink); color: var(--paper); border: 0; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: pop .2s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  }
 
-  @media (max-width: 720px) {
-    .about { grid-template-columns: 1fr; gap: 32px; }
-    .projects summary { grid-template-columns: 1fr; gap: 2px; }
-    .projects .tags { text-align: left; }
-    .projects .more { padding-left: 0; }
-    nav { gap: 16px; }
+  @media (max-width: 760px) {
+    .hero, .about, .view { grid-template-columns: 1fr; gap: 24px; }
+    .grid { grid-template-columns: 1fr; }
+    .tile.wide .shot { aspect-ratio: 4 / 3; }
+    .view .shot { border-right: 0; border-bottom: 1px solid var(--line); min-height: 240px; aspect-ratio: 4 / 3; }
+    dl.facts div { grid-template-columns: 6rem 1fr; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <header class="top">
     <a class="name" href="#top">Your Name</a>
     <nav aria-label="Main">
@@ -138,86 +111,101 @@
   </header>
 
   <main id="top">
-    <!-- HERO: replace with one clear sentence about what you do -->
+    <!-- HERO: replace with your one-sentence position -->
     <div class="hero">
-      <h1>I design and build [what you make].</h1>
-      <p>A short line about who you are and what you're looking for: clients, a job, collaborations.</p>
-      <a class="btn" href="#work">See my work</a>
+      <h1>Architecture and design.</h1>
+      <p>One or two sentences on your focus, for example the kind of spaces you design and what you are looking for next.</p>
     </div>
 
-    <!-- WORK: copy one <details> block per project -->
-    <section id="work" class="projects">
-      <h2>Selected work</h2>
+    <!--
+      PROJECTS: copy one <button class="tile"> per project.
+      Put images in an "images" folder and match the file names below.
+      Add class "wide" to make a project span the full width.
+    -->
+    <div id="work" class="grid">
+      <button class="tile wide" data-title="Project one" data-type="Residential" data-year="2026" data-loc="City, Country" data-role="Concept and drawings" data-tools="Rhino, Revit, Photoshop" data-img="images/project-1.jpg"
+        data-desc="Describe the brief, your idea, and the outcome in three or four sentences.">
+        <div class="shot"><img src="images/project-1.jpg" alt="Project one, main view" onerror="this.hidden=true"></div>
+        <div class="cap"><span class="t">Project one</span><span class="m">Residential, 2026</span></div>
+      </button>
 
-      <details>
-        <summary>
-          <span class="year">2026</span>
-          <span class="title">Project one</span>
-          <span class="tags">Tool A, Tool B</span>
-        </summary>
-        <div class="more">
-          <div class="ph">Add a screenshot: &lt;img src="images/project-one.jpg" alt="..."&gt;</div>
-          <p>What the project is, who it was for, and the problem it solved.</p>
-          <p>What you did and what the result was.</p>
-          <a href="https://github.com/your-username/project-one">View on GitHub</a>
-        </div>
-      </details>
+      <button class="tile" data-title="Project two" data-type="Cultural" data-year="2025" data-loc="City, Country" data-role="Design team lead" data-tools="Rhino, Enscape" data-img="images/project-2.jpg"
+        data-desc="Describe the brief, your idea, and the outcome in three or four sentences.">
+        <div class="shot"><img src="images/project-2.jpg" alt="Project two, main view" onerror="this.hidden=true"></div>
+        <div class="cap"><span class="t">Project two</span><span class="m">Cultural, 2025</span></div>
+      </button>
 
-      <details>
-        <summary>
-          <span class="year">2026</span>
-          <span class="title">Project two</span>
-          <span class="tags">Tool C, Tool D</span>
-        </summary>
-        <div class="more">
-          <div class="ph">Add a screenshot</div>
-          <p>Describe the project in two or three sentences.</p>
-          <a href="#">Live demo</a>
-        </div>
-      </details>
+      <button class="tile" data-title="Project three" data-type="Interior" data-year="2025" data-loc="City, Country" data-role="Interior design" data-tools="SketchUp, V-Ray" data-img="images/project-3.jpg"
+        data-desc="Describe the brief, your idea, and the outcome in three or four sentences.">
+        <div class="shot"><img src="images/project-3.jpg" alt="Project three, main view" onerror="this.hidden=true"></div>
+        <div class="cap"><span class="t">Project three</span><span class="m">Interior, 2025</span></div>
+      </button>
+    </div>
 
-      <details>
-        <summary>
-          <span class="year">2025</span>
-          <span class="title">Project three</span>
-          <span class="tags">Tool E</span>
-        </summary>
-        <div class="more">
-          <div class="ph">Add a screenshot</div>
-          <p>Describe the project in two or three sentences.</p>
-          <a href="#">Read the case study</a>
-        </div>
-      </details>
-    </section>
-
-    <section id="about">
+    <section id="about" class="block">
       <h2>About</h2>
       <div class="about">
         <div>
-          <p>Two or three sentences on your background, what you study or do, and what drives your work.</p>
-          <p>One sentence on what you're doing now or learning next.</p>
+          <p>Two or three sentences about your training, your approach to design, and what interests you.</p>
+          <p>One sentence about what you are working on or looking for now.</p>
         </div>
-        <ul class="skills">
-          <li>Skill or tool <span>Level or years</span></li>
-          <li>Skill or tool <span>Level or years</span></li>
-          <li>Skill or tool <span>Level or years</span></li>
-          <li>Skill or tool <span>Level or years</span></li>
-        </ul>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>Degree, school, year</dd></div>
+          <div><dt>Experience</dt><dd>Firm or studio, role, years</dd></div>
+          <div><dt>Software</dt><dd>Rhino, Revit, AutoCAD, Adobe Suite</dd></div>
+          <div><dt>Based in</dt><dd>City, Country</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="contact" class="contact">
+    <section id="contact" class="block contact">
       <h2>Contact</h2>
       <a class="big" href="mailto:you@example.com">you@example.com</a>
       <ul>
-        <li><a href="https://github.com/your-username">GitHub</a></li>
         <li><a href="https://linkedin.com/in/your-username">LinkedIn</a></li>
+        <li><a href="https://github.com/your-username">GitHub</a></li>
+        <li><a href="#">Download CV (PDF)</a></li>
       </ul>
     </section>
   </main>
 
   <footer>&copy; <span id="y"></span> Your Name</footer>
 </div>
-<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+
+<dialog id="dlg" aria-label="Project details">
+  <button class="close" type="button" id="close">Close</button>
+  <div class="view">
+    <div class="shot"><img id="v-img" alt=""></div>
+    <div class="info">
+      <h3 id="v-title"></h3>
+      <p class="desc" id="v-desc"></p>
+      <dl class="facts">
+        <div><dt>Type</dt><dd id="v-type"></dd></div>
+        <div><dt>Year</dt><dd id="v-year"></dd></div>
+        <div><dt>Location</dt><dd id="v-loc"></dd></div>
+        <div><dt>My role</dt><dd id="v-role"></dd></div>
+        <div><dt>Tools</dt><dd id="v-tools"></dd></div>
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+  const dlg = document.getElementById("dlg");
+  const img = document.getElementById("v-img");
+  const set = (id, v) => (document.getElementById(id).textContent = v || "");
+  document.querySelectorAll(".tile").forEach(tile => {
+    tile.addEventListener("click", () => {
+      const d = tile.dataset;
+      set("v-title", d.title); set("v-desc", d.desc); set("v-type", d.type);
+      set("v-year", d.year); set("v-loc", d.loc); set("v-role", d.role); set("v-tools", d.tools);
+      img.hidden = false; img.alt = d.title; img.onerror = () => (img.hidden = true); img.src = d.img;
+      dlg.showModal();
+    });
+  });
+  document.getElementById("close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+</script>
 </body>
 </html>
