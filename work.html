@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Projects – Saple Viraj</title>
+<meta name="description" content="Complete project archive of Saple Viraj — filter by status: Built, Competition, Concept, In Construction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="index.html#top">Saple Viraj</a>
+    <nav aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="cv.html">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="work-hero">
+      <h1>All Projects</h1>
+      <p class="lead">Complete archive — filter by project status to explore built work, competitions, and research.</p>
+      <div class="work-filters" role="group" aria-label="Filter projects by status">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="built">Built &amp; In Construction</button>
+        <button class="filter-btn" data-filter="competition">Competitions</button>
+        <button class="filter-btn" data-filter="concept">Concept &amp; Research</button>
+      </div>
+    </section>
+
+    <section class="work-grid">
+      <!-- BUILT PROJECTS -->
+      <div data-status-grid="built" class="status-section">
+        <h3 class="status-title">
+          <span class="status-indicator built"></span>
+          Built &amp; In Construction
+          <span class="status-count">3</span>
+        </h3>
+        <div class="grid">
+          <article class="tile" data-project="community-center">
+            <div class="shot" style="background-image: url('images/community-center/hero.jpg')">
+              <span class="tile-status built">Built</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Community Cultural Center</span>
+                <span class="meta">Cultural · 2023–2024 · Seoul, KR</span>
+              </div>
+              <a href="projects/community-center.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+
+          <article class="tile" data-project="housing-complex">
+            <div class="shot" style="background-image: url('images/housing-complex/hero.jpg')">
+              <span class="tile-status built">Built</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Modular Housing Complex</span>
+                <span class="meta">Residential · 2022–2024 · Berlin, DE</span>
+              </div>
+              <a href="projects/housing-complex.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+
+          <article class="tile" data-project="residential-retrofit">
+            <div class="shot" style="background-image: url('images/residential-retrofit/hero.jpg')">
+              <span class="tile-status in-construction">In Construction</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Timber Retrofit &amp; Extension</span>
+                <span class="meta">Residential · 2024–Present · Zurich, CH</span>
+              </div>
+              <a href="projects/residential-retrofit.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- COMPETITION PROJECTS -->
+      <div data-status-grid="competition" class="status-section">
+        <h3 class="status-title">
+          <span class="status-indicator competition"></span>
+          Competition Entries
+          <span class="status-count">2</span>
+        </h3>
+        <div class="grid">
+          <article class="tile" data-project="cultural-pavilion">
+            <div class="shot" style="background-image: url('images/cultural-pavilion/hero.jpg')">
+              <span class="tile-status competition">Competition</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Memorial Pavilion</span>
+                <span class="meta">Cultural · 2023 · Helsinki, FI</span>
+              </div>
+              <a href="projects/cultural-pavilion.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+
+          <article class="tile" data-project="office-tower">
+            <div class="shot" style="background-image: url('images/office-tower/hero.jpg')">
+              <span class="tile-status competition">Competition</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Timber Office Tower</span>
+                <span class="meta">Commercial · 2022 · Vancouver, CA</span>
+              </div>
+              <a href="projects/office-tower.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- CONCEPT & RESEARCH -->
+      <div data-status-grid="concept" class="status-section">
+        <h3 class="status-title">
+          <span class="status-indicator concept"></span>
+          Concept &amp; Research
+          <span class="status-count">1</span>
+        </h3>
+        <div class="grid">
+          <article class="tile" data-project="algorithmic-facade">
+            <div class="shot" style="background-image: url('images/algorithmic-facade/hero.jpg')">
+              <span class="tile-status concept">Research</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Algorithmic Facade Systems</span>
+                <span class="meta">Research · 2024 · Ongoing</span>
+              </div>
+              <a href="projects/algorithmic-facade.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Saple Viraj · Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages</p>
+  </footer>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmic Facade Systems – Saple Viraj</title>
+<meta name="description" content="Ongoing research into computationally designed facade systems that adapt to environmental conditions through geometric and material logic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../index.html#top">Saple Viraj</a>
+    <nav aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.html">CV</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <dl class="project-meta">
+        <dt>Status</dt><dd><span class="tile-status concept">Research</span></dd>
+        <dt>Type</dt><dd>Research &amp; Development</dd>
+        <dt>Year</dt><dd>2024–Present</dd>
+        <dt>Location</dt><dd>Seoul, South Korea</dd>
+        <dt>Role</dt><dd>Principal Investigator</dd>
+        <dt>Funding</dt><dd>Korean Institute of Architects Research Grant</dd>
+        <dt>Collaborators</dt><dd>Seoul National University (CAAD Lab), Studio Locus</dd>
+        <dt>Output</dt><dd>Open-source toolkit, 3 prototypes, 2 papers</dd>
+      </dl>
+      <h1>Algorithmic Facade Systems</h1>
+      <p class="lead">An ongoing research program developing computational methods for designing facade systems that respond to site-specific environmental data through geometric logic — moving beyond parametric variation toward performance-driven form generation.</p>
+    </section>
+
+    <section class="project-gallery">
+      <div class="gallery-grid">
+        <figure class="gallery-item large">
+          <img src="../images/algorithmic-facade/hero.jpg" alt="Research overview diagram" loading="eager">
+          <figcaption class="gallery-caption">Research framework — environment → geometry → fabrication → validation</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/algorithmic-facade/prototype-1.jpg" alt="Prototype 1: kinetic shading" loading="lazy">
+          <figcaption class="gallery-caption">Prototype 1 — origami-inspired kinetic shading, 1:1 scale</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/algorithmic-facade/prototype-2.jpg" alt="Prototype 2: ceramic tiles" loading="lazy">
+          <figcaption class="gallery-caption">Prototype 2 — 3D-printed ceramic evaporative cooling tiles</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/algorithmic-facade/prototype-3.jpg" alt="Prototype 3: timber louvers" loading="lazy">
+          <figcaption class="gallery-caption">Prototype 3 — robotically milled timber louvers with embedded sensors</figcaption>
+        </figure>
+        <figure class="gallery-item large">
+          <img src="../images/algorithmic-facade/workflow.jpg" alt="Computational workflow" loading="lazy">
+          <figcaption class="gallery-caption">Digital workflow — climate data → form generation → fabrication data</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/algorithmic-facade/monitoring.jpg" alt="Performance monitoring" loading="lazy">
+          <figcaption class="gallery-caption">Live monitoring dashboard — thermal, daylight, energy metrics</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-content">
+      <div class="content-grid">
+        <div class="project-text">
+          <h2>Research Question</h2>
+          <p>How can computational design methods produce facade systems that are not merely parametrically varied, but fundamentally derived from environmental performance criteria — where geometry, material, and fabrication logic emerge from the same analysis that validates them?</p>
+
+          <h2>Methodology: Analysis-Integrated Form Generation</h2>
+          <p>Traditional parametric facades separate form-making from performance analysis. This research develops a unified workflow where:</p>
+          <ul>
+            <li><strong>Climate data</strong> (EPW, microclimate CFD, on-site sensing) feeds directly into form generation</li>
+            <li><strong>Geometric kernels</strong> (shell thickening, lattice topology, origami tessellation) are constrained by structural and thermal performance targets</li>
+            <li><strong>Fabrication constraints</strong> (tool reach, material limits, assembly sequence) are embedded as design parameters, not post-hoc checks</li>
+            <li><strong>Validation loops</strong> run continuously — each geometric iteration is analyzed, with results feeding back into the next generation</li>
+          </ul>
+
+          <p>The core computational framework is an open-source Grasshopper plugin (<code>AlgoFacade</code>) combining: Ladybug Tools for climate analysis, Karamba3D for structural feedback, custom genetic algorithms (Wallacei) for multi-objective optimization, and a fabrication data exporter (G-code, IFC, Speckle).</p>
+
+          <h2>Three Prototype Families</h2>
+
+          <h3>1. Kinetic Origami Shading</h3>
+          <p>Single-degree-of-freedom folded plates that transform between open/closed states via a single actuator per module. Geometry derived from rigid origami patterns (Miura-ori variants) optimized for: solar blocking angle, view preservation, and minimal actuation force. 1:1 prototype (2.4m × 2.4m) tested at SNU outdoor test cell — 68% cooling load reduction, 0.8W/module actuation.</p>
+
+          <h3>2. Evaporative Ceramic Tiles</h3>
+          <p>3D-printed porous ceramic tiles (alumina-silica, 35% porosity) integrating capillary water transport for passive evaporative cooling. Tile geometry (surface area, pore structure, shading self-shadow) generated from CFD-coupled thermal simulation. Prototype wall (1.2m × 2.4m) demonstrates 4–6°C surface temperature reduction at 30°C ambient, 40% RH.</p>
+
+          <h3>3. Sensor-Embedded Timber Louvers</h3>
+          <p>Robotically milled glulam louvers (GL24h) with embedded fiber Bragg grating sensors monitoring strain, temperature, moisture in real time. Louver geometry optimized for: wind load reduction (vortex shedding suppression), daylight redirect, and sensor placement for structural health monitoring. 1:1 prototype (3m span) installed on Studio Locus roof testbed, streaming data to Grafana dashboard.</p>
+
+          <h2>Open Science & Dissemination</h2>
+          <p>All code, data, and fabrication files are open-source (MIT license) at <a href="https://github.com/sapleviraj/algo-facade" target="_blank" rel="noopener">github.com/sapleviraj/algo-facade</a>. Two papers submitted: "Analysis-Integrated Facade Form Generation" (CAADRIA 2025) and "Robotic Fabrication of Performance-Driven Ceramic Facades" (Rob|Arch 2026). Workshops held at AA Visiting School Seoul and TU Delft.</p>
+
+          <h2>Next Steps</h2>
+          <p>Phase 2 (2025–2026): Full-scale building integration on Studio Locus's new office building (under design), long-term monitoring of all three systems, and development of a design-to-fabrication pipeline for industry adoption. Seeking industry partners for pilot projects.</p>
+        </div>
+
+        <aside class="project-sidebar">
+          <div class="sidebar-section">
+            <h3>Research Outputs</h3>
+            <ul>
+              <li><strong>Open-source Toolkit</strong><span>AlgoFacade GH plugin</span></li>
+              <li><strong>Prototypes</strong><span>3 at 1:1 scale</span></li>
+              <li><strong>Papers</strong><span>2 submitted (CAADRIA, Rob|Arch)</span></li>
+              <li><strong>Workshops</strong><span>AA Seoul, TU Delft</span></li>
+              <li><strong>Data</strong><span>Open climate/performance datasets</span></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <h3>Tools & Workflows</h3>
+            <ul>
+              <li><strong>Core</strong><span>Rhino, Grasshopper, Python</span></li>
+              <li><strong>Analysis</strong><span>Ladybug, Karamba3D, OpenFOAM</span></li>
+              <li><strong>Optimization</strong><span>Wallacei, Galapagos</span></li>
+              <li><strong>Fabrication</strong><span>KUKA, 3D ceramic, CNC timber</span></li>
+              <li><strong>Monitoring</strong><span>FBG sensors, Grafana, InfluxDB</span></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <h3>Funding & Partners</h3>
+            <ul>
+              <li><strong>Primary</strong><span>KIA Research Grant 2024–26</span></li>
+              <li><strong>Academic</strong><span>SNU CAAD Lab, AA DRL</span></li>
+              <li><strong>Industry</strong><span>Studio Locus, Erne Holzbau</span></li>
+              <li><strong>Seeking</strong><span>Facade manufacturers, developers</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="project-nav" style="padding: 40px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between;">
+      <a href="../index.html#work" class="btn btn-outline">All Projects</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Saple Viraj · Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages</p>
+  </footer>
+</div>
+
+<script src="../assets/js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

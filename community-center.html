@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Cultural Center – Saple Viraj</title>
+<meta name="description" content="A 12,000m² cultural center in Seoul featuring a parametrically designed ceramic facade, robotic fabrication, and community-focused spatial organization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="../index.html#top">Saple Viraj</a>
+    <nav aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.html">CV</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PROJECT HERO -->
+    <section class="project-hero">
+      <dl class="project-meta">
+        <dt>Status</dt><dd><span class="tile-status built">Built</span></dd>
+        <dt>Type</dt><dd>Cultural</dd>
+        <dt>Year</dt><dd>2023–2024</dd>
+        <dt>Location</dt><dd>Seoul, South Korea</dd>
+        <dt>Role</dt><dd>Lead Design Technology</dd>
+        <dt>Area</dt><dd>12,000 m²</dd>
+        <dt>Client</dt><dd>Seoul Metropolitan Government</dd>
+        <dt>Collaborators</dt><dd>Studio Locus (Lead), Arup (Structure), Heejin Lighting</dd>
+      </dl>
+      <h1>Community Cultural Center</h1>
+      <p class="lead">A neighborhood cultural hub defined by a parametrically designed ceramic facade system, fabricated robotically to respond to solar orientation and programmatic needs.</p>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="project-gallery">
+      <div class="gallery-grid">
+        <figure class="gallery-item large">
+          <img src="../images/community-center/hero.jpg" alt="Community Cultural Center exterior showing ceramic facade" loading="eager">
+          <figcaption class="gallery-caption">Main facade — 3,200 unique ceramic tiles robotically glazed and fired</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/community-center/plan.jpg" alt="Ground floor plan" loading="lazy">
+          <figcaption class="gallery-caption">Ground floor plan — flexible community spaces around central atrium</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/community-center/fabrication.jpg" alt="Robotic fabrication of ceramic tiles" loading="lazy">
+          <figcaption class="gallery-caption">Robotic spray-glazing process — each tile receives unique gradient</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/community-center/detail.jpg" alt="Facade detail showing tile joints" loading="lazy">
+          <figcaption class="gallery-caption">Facade detail — open joints for ventilation, concealed fixing system</figcaption>
+        </figure>
+        <figure class="gallery-item large">
+          <img src="../images/community-center/interior.jpg" alt="Interior community hall" loading="lazy">
+          <figcaption class="gallery-caption">Main community hall — timber structure, natural light through facade</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="../images/community-center/diagram.jpg" alt="Solar analysis diagram" loading="lazy">
+          <figcaption class="gallery-caption">Solar radiation analysis driving tile geometry and glazing opacity</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="project-content">
+      <div class="content-grid">
+        <div class="project-text">
+          <h2>Project Overview</h2>
+          <p>The Community Cultural Center in Seoul's Mapo district replaces a 1970s municipal building with a flexible cultural facility serving a rapidly densifying neighborhood. The brief demanded maximum programmatic adaptability — spaces that could shift between exhibition, performance, workshop, and community gathering — while establishing a civic presence on a constrained corner site.</p>
+
+          <h2>Computational Facade System</h2>
+          <p>The building's identity emerges from its ceramic facade: 3,200 unique tiles, each robotically spray-glazed with a custom gradient derived from solar radiation analysis. A Grasshopper definition mapped annual solar exposure across the facade surface, translating incident radiation into tile geometry (depth, angle) and glaze opacity. This produces a self-shading envelope that reduces cooling loads by 23% while creating a dynamic visual texture that shifts with the sun's position.</p>
+
+          <p>The fabrication workflow integrated parametric design directly with a 6-axis robotic cell. Each tile's toolpath was generated from the same Grasshopper model, eliminating drawing translation errors. Tiles were produced in batches of 200 over 8 weeks, with real-time quality scanning ensuring dimensional tolerance within ±0.5mm.</p>
+
+          <h2>Spatial Organization</h2>
+          <p>Internally, a 14-meter-span timber grid structures a column-free community hall divisible into three zones by acoustic curtains. Peripheral rooms — studios, meeting rooms, a cafe — wrap a top-lit atrium that doubles as informal gathering space. The structural timber (GL24h glulam) was CNC-milled from the same digital model, with connection details parameterized for rapid assembly.</p>
+
+          <h2>Performance & Impact</h2>
+          <p>Post-occupancy monitoring confirms the facade strategy: interior temperatures remain 3–4°C below ambient peak without mechanical cooling in shoulder seasons. The center has hosted 400+ community events in its first year, exceeding municipal targets. The project received the 2024 Korean Institute of Architects Award and is featured in the Seoul Biennale of Architecture and Urbanism.</p>
+        </div>
+
+        <aside class="project-sidebar">
+          <div class="sidebar-section">
+            <h3>Key Metrics</h3>
+            <ul>
+              <li><strong>Facade Tiles</strong><span>3,200 unique pieces</span></li>
+              <li><strong>Solar Reduction</strong><span>23% cooling load decrease</span></li>
+              <li><strong>Fabrication Time</strong><span>8 weeks robotic production</span></li>
+              <li><strong>Structural Span</strong><span>14m column-free hall</span></li>
+              <li><strong>Timber Volume</strong><span>180 m³ GL24h glulam</span></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <h3>Tools & Workflows</h3>
+            <ul>
+              <li><strong>Design</strong><span>Rhino 7, Grasshopper, Karamba3D</span></li>
+              <li><strong>Analysis</strong><span>Ladybug Tools, Radiance</span></li>
+              <li><strong>Fabrication</strong><span>KUKA KR120, custom end-effector</span></li>
+              <li><strong>Documentation</strong><span>Revit, Dynamo, Speckle</span></li>
+              <li><strong>Coordination</strong><span>BIM 360, IFC exchange</span></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <h3>Awards & Publications</h3>
+            <ul>
+              <li><strong>2024</strong><span>Korean Institute of Architects Award</span></li>
+              <li><strong>2024</strong><span>Seoul Biennale of Architecture & Urbanism</span></li>
+              <li><strong>2023</strong><span>Detail Magazine — "Ceramic Facades"</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="project-nav" style="padding: 40px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between;">
+      <a href="../projects/housing-complex.html" class="btn btn-ghost">← Modular Housing Complex</a>
+      <a href="../index.html#work" class="btn btn-outline">All Projects</a>
+      <a href="../projects/cultural-pavilion.html" class="btn btn-ghost">Memorial Pavilion →</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Saple Viraj · Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages</p>
+  </footer>
+</div>
+
+<script src="../assets/js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

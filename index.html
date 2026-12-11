@@ -3,209 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name – Architecture & Design Portfolio</title>
-<meta name="description" content="Architecture and design portfolio of Your Name: selected projects, drawings and models.">
+<title>Saple Viraj – Architecture, Computational Design & Fabrication</title>
+<meta name="description" content="Architecture portfolio of Saple Viraj: computational design, digital fabrication, and built work across residential, cultural, and commercial typologies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #e3e5e4;
-    --panel: #f1f2f1;
-    --ink: #1d2226;
-    --muted: #5b666d;
-    --line: #aeb6ba;
-    --accent: #0f6b5c;
-    --font: "Archivo", "Segoe UI", system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #15191c;
-      --panel: #1d2327;
-      --ink: #e4e8ea;
-      --muted: #8f9ca4;
-      --line: #324047;
-      --accent: #4fc2ad;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; }
-  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--accent); }
-  a:hover { color: var(--accent); }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-
-  header.top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
-  header.top .name { font-weight: 600; text-decoration: none; }
-  nav { display: flex; gap: 24px; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--ink); }
-
-  .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: end; padding: 56px 0 64px; }
-  .hero h1 { font-size: clamp(2.8rem, 9vw, 7rem); line-height: .95; letter-spacing: -0.04em; font-weight: 800; margin: 0; }
-  .hero p { color: var(--muted); font-size: 1.15rem; margin: 0; max-width: 40ch; }
-
-  /* Project grid: image first, caption below */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 28px; padding-bottom: 72px; }
-  .tile { all: unset; display: block; cursor: pointer; }
-  .tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
-  .tile.wide { grid-column: 1 / -1; }
-  .shot {
-    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-    background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 12px), var(--panel);
-    border: 1px solid var(--line);
-  }
-  .tile.wide .shot { aspect-ratio: 21 / 9; }
-  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; }
-  .cap .t { font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
-  .cap .m { color: var(--muted); text-align: right; }
-  .tile:hover .t { color: var(--accent); }
-
-  section.block { border-top: 1px solid var(--line); padding: 56px 0; }
-  section.block > h2 { font-size: 1.5rem; margin: 0 0 28px; letter-spacing: -0.01em; }
-  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .about p { margin: 0 0 16px; max-width: 58ch; }
-  dl.facts { margin: 0; border-top: 1px solid var(--line); }
-  dl.facts div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  dl.facts dt { color: var(--muted); }
-  dl.facts dd { margin: 0; }
-
-  .contact a.big { font-size: clamp(1.6rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.02em; }
-  .contact ul { list-style: none; padding: 0; margin: 24px 0 0; display: flex; gap: 24px; flex-wrap: wrap; }
-  footer { padding: 32px 0 56px; color: var(--muted); border-top: 1px solid var(--line); }
-
-  /* Project viewer */
-  dialog { width: min(1040px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); background: var(--paper); color: var(--ink); overflow: auto; }
-  dialog::backdrop { background: rgba(10, 14, 16, .65); }
-  .view { display: grid; grid-template-columns: 1.4fr 1fr; }
-  .view .shot { border: 0; border-right: 1px solid var(--line); aspect-ratio: auto; min-height: 360px; }
-  .view .info { padding: 28px; }
-  .view h3 { font-size: 1.8rem; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 16px; }
-  .view .desc { margin: 0 0 24px; }
-  .close { position: sticky; top: 0; float: right; margin: 12px; z-index: 2; background: var(--ink); color: var(--paper); border: 0; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
-  @media (prefers-reduced-motion: no-preference) {
-    dialog[open] { animation: pop .2s ease-out; }
-    @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  }
-
-  @media (max-width: 760px) {
-    .hero, .about, .view { grid-template-columns: 1fr; gap: 24px; }
-    .grid { grid-template-columns: 1fr; }
-    .tile.wide .shot { aspect-ratio: 4 / 3; }
-    .view .shot { border-right: 0; border-bottom: 1px solid var(--line); min-height: 240px; aspect-ratio: 4 / 3; }
-    dl.facts div { grid-template-columns: 6rem 1fr; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="name" href="#top">Your Name</a>
+    <a class="name" href="#top">Saple Viraj</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="cv.html">CV</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- HERO: replace with your one-sentence position -->
-    <div class="hero">
-      <h1>Architecture and design.</h1>
-      <p>One or two sentences on your focus, for example the kind of spaces you design and what you are looking for next.</p>
-    </div>
-
-    <!--
-      PROJECTS: copy one <button class="tile"> per project.
-      Put images in an "images" folder and match the file names below.
-      Add class "wide" to make a project span the full width.
-    -->
-    <div id="work" class="grid">
-      <button class="tile wide" data-title="Project one" data-type="Residential" data-year="2026" data-loc="City, Country" data-role="Concept and drawings" data-tools="Rhino, Revit, Photoshop" data-img="images/project-1.jpg"
-        data-desc="Describe the brief, your idea, and the outcome in three or four sentences.">
-        <div class="shot"><img src="images/project-1.jpg" alt="Project one, main view" onerror="this.hidden=true"></div>
-        <div class="cap"><span class="t">Project one</span><span class="m">Residential, 2026</span></div>
-      </button>
-
-      <button class="tile" data-title="Project two" data-type="Cultural" data-year="2025" data-loc="City, Country" data-role="Design team lead" data-tools="Rhino, Enscape" data-img="images/project-2.jpg"
-        data-desc="Describe the brief, your idea, and the outcome in three or four sentences.">
-        <div class="shot"><img src="images/project-2.jpg" alt="Project two, main view" onerror="this.hidden=true"></div>
-        <div class="cap"><span class="t">Project two</span><span class="m">Cultural, 2025</span></div>
-      </button>
-
-      <button class="tile" data-title="Project three" data-type="Interior" data-year="2025" data-loc="City, Country" data-role="Interior design" data-tools="SketchUp, V-Ray" data-img="images/project-3.jpg"
-        data-desc="Describe the brief, your idea, and the outcome in three or four sentences.">
-        <div class="shot"><img src="images/project-3.jpg" alt="Project three, main view" onerror="this.hidden=true"></div>
-        <div class="cap"><span class="t">Project three</span><span class="m">Interior, 2025</span></div>
-      </button>
-    </div>
-
-    <section id="about" class="block">
-      <h2>About</h2>
-      <div class="about">
-        <div>
-          <p>Two or three sentences about your training, your approach to design, and what interests you.</p>
-          <p>One sentence about what you are working on or looking for now.</p>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-label">Architecture · Computational Design · Fabrication</p>
+        <h1>Designing at the intersection<br>of geometry, material,<br>and making.</h1>
+        <p class="hero-desc">I'm an architect and computational designer exploring how algorithmic thinking and digital fabrication can reshape the way we conceive, develop, and construct space. My work spans built projects, competition entries, and research across residential, cultural, and commercial scales.</p>
+        <div class="hero-cta">
+          <a href="#work" class="btn btn-primary">View Selected Work</a>
+          <a href="cv.html" class="btn btn-secondary">Download CV</a>
         </div>
-        <dl class="facts">
-          <div><dt>Education</dt><dd>Degree, school, year</dd></div>
-          <div><dt>Experience</dt><dd>Firm or studio, role, years</dd></div>
-          <div><dt>Software</dt><dd>Rhino, Revit, AutoCAD, Adobe Suite</dd></div>
-          <div><dt>Based in</dt><dd>City, Country</dd></div>
-        </dl>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-pattern"></div>
       </div>
     </section>
 
+    <!-- SELECTED WORK BY STATUS -->
+    <section id="work" class="block">
+      <div class="section-header">
+        <h2>Selected Work</h2>
+        <p class="section-subtitle">Organized by project status — click any project for full case study</p>
+      </div>
+
+      <!-- BUILT PROJECTS -->
+      <div class="status-section">
+        <h3 class="status-title" data-status="built">
+          <span class="status-indicator built"></span>
+          Built &amp; In Construction
+          <span class="status-count">3</span>
+        </h3>
+        <div class="grid" data-status-grid="built">
+          <article class="tile" data-project="community-center">
+            <div class="shot" style="background-image: url('images/community-center/hero.jpg')">
+              <span class="tile-status built">Built</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Community Cultural Center</span>
+                <span class="meta">Cultural · 2023–2024 · Seoul, KR</span>
+              </div>
+              <a href="projects/community-center.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+
+          <article class="tile" data-project="housing-complex">
+            <div class="shot" style="background-image: url('images/housing-complex/hero.jpg')">
+              <span class="tile-status built">Built</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Modular Housing Complex</span>
+                <span class="meta">Residential · 2022–2024 · Berlin, DE</span>
+              </div>
+              <a href="projects/housing-complex.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+
+          <article class="tile" data-project="residential-retrofit">
+            <div class="shot" style="background-image: url('images/residential-retrofit/hero.jpg')">
+              <span class="tile-status built">In Construction</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Timber Retrofit &amp; Extension</span>
+                <span class="meta">Residential · 2024–Present · Zurich, CH</span>
+              </div>
+              <a href="projects/residential-retrofit.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- COMPETITION ENTRIES -->
+      <div class="status-section">
+        <h3 class="status-title" data-status="competition">
+          <span class="status-indicator competition"></span>
+          Competition Entries
+          <span class="status-count">2</span>
+        </h3>
+        <div class="grid" data-status-grid="competition">
+          <article class="tile" data-project="cultural-pavilion">
+            <div class="shot" style="background-image: url('images/cultural-pavilion/hero.jpg')">
+              <span class="tile-status competition">Competition</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Memorial Pavilion</span>
+                <span class="meta">Cultural · 2023 · Helsinki, FI</span>
+              </div>
+              <a href="projects/cultural-pavilion.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+
+          <article class="tile" data-project="office-tower">
+            <div class="shot" style="background-image: url('images/office-tower/hero.jpg')">
+              <span class="tile-status competition">Competition</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Timber Office Tower</span>
+                <span class="meta">Commercial · 2022 · Vancouver, CA</span>
+              </div>
+              <a href="projects/office-tower.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- CONCEPT & RESEARCH -->
+      <div class="status-section">
+        <h3 class="status-title" data-status="concept">
+          <span class="status-indicator concept"></span>
+          Concept &amp; Research
+          <span class="status-count">1</span>
+        </h3>
+        <div class="grid" data-status-grid="concept">
+          <article class="tile" data-project="algorithmic-facade">
+            <div class="shot" style="background-image: url('images/algorithmic-facade/hero.jpg')">
+              <span class="tile-status concept">Research</span>
+            </div>
+            <div class="cap">
+              <div>
+                <span class="t">Algorithmic Facade Systems</span>
+                <span class="meta">Research · 2024 · Ongoing</span>
+              </div>
+              <a href="projects/algorithmic-facade.html" class="btn btn-ghost">View Project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="view-all">
+        <a href="work.html" class="btn btn-outline">View All Projects →</a>
+      </div>
+    </section>
+
+    <!-- ABOUT SUMMARY -->
+    <section id="about" class="block">
+      <div class="section-header">
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm an architect and computational designer based in Seoul, currently leading design technology at <strong>Studio Locus</strong>. My practice sits at the intersection of algorithmic design, material research, and digital fabrication — exploring how computational methods can produce architecture that is both environmentally responsive and constructively intelligent.</p>
+          <p>Before Studio Locus, I worked at <strong>Heatherwick Studio</strong> (London) and <strong>Zaha Hadid Architects</strong> (CODE group), where I contributed to cultural and commercial projects across Europe and Asia. I hold an MArch from the <strong>Architectural Association</strong> (Design Research Lab) and a BArch from <strong>Seoul National University</strong>.</p>
+          <p>Recent focus: timber construction systems, robotic fabrication workflows, and thermal performance through geometric optimization.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>MArch, Architectural Association (DRL) · BArch, Seoul National University</dd></div>
+          <div><dt>Experience</dt><dd>Studio Locus (Lead Design Tech, 2022–) · Heatherwick Studio (2020–2022) · ZHA CODE (2018–2020)</dd></div>
+          <div><dt>Skills</dt><dd>Rhino/Grasshopper, Python, C#, Revit, Houdini, Arduino/ROS, 3D printing, CNC, robotic fabrication</dd></div>
+          <div><dt>Based in</dt><dd>Seoul, South Korea</dd></div>
+        </dl>
+      </div>
+      <div class="about-cta">
+        <a href="about.html" class="btn btn-outline">Full Bio &amp; Selected Writing →</a>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SIGNUP -->
+    <section id="newsletter" class="block newsletter">
+      <div class="newsletter-content">
+        <h2>Field Notes</h2>
+        <p>Occasional writing on computational design, fabrication experiments, and project behind-the-scenes. No spam, unsubscribe anytime.</p>
+        <form class="newsletter-form" action="https://buttondown.email/api/emails/embed-form/sapleviraj" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.email/api/emails/embed-form/sapleviraj', 'popupwindow', 'width=500,height=500'); return true;">
+          <input type="email" name="email" placeholder="your@email.com" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="newsletter-note">Or <a href="https://buttondown.email/sapleviraj" target="_blank">browse the archive</a>.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
     <section id="contact" class="block contact">
       <h2>Contact</h2>
-      <a class="big" href="mailto:you@example.com">you@example.com</a>
-      <ul>
-        <li><a href="https://linkedin.com/in/your-username">LinkedIn</a></li>
-        <li><a href="https://github.com/your-username">GitHub</a></li>
-        <li><a href="#">Download CV (PDF)</a></li>
+      <a class="contact-email" href="mailto:hello@sapleviraj.com">hello@sapleviraj.com</a>
+      <ul class="contact-links">
+        <li><a href="https://linkedin.com/in/sapleviraj" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/sapleviraj" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://instagram.com/sapleviraj" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="cv.html" class="btn btn-ghost">Download CV (PDF)</a></li>
       </ul>
     </section>
   </main>
 
-  <footer>&copy; <span id="y"></span> Your Name</footer>
+  <footer>
+    <p>&copy; <span id="year"></span> Saple Viraj · Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages</p>
+  </footer>
 </div>
 
-<dialog id="dlg" aria-label="Project details">
-  <button class="close" type="button" id="close">Close</button>
-  <div class="view">
-    <div class="shot"><img id="v-img" alt=""></div>
-    <div class="info">
-      <h3 id="v-title"></h3>
-      <p class="desc" id="v-desc"></p>
-      <dl class="facts">
-        <div><dt>Type</dt><dd id="v-type"></dd></div>
-        <div><dt>Year</dt><dd id="v-year"></dd></div>
-        <div><dt>Location</dt><dd id="v-loc"></dd></div>
-        <div><dt>My role</dt><dd id="v-role"></dd></div>
-        <div><dt>Tools</dt><dd id="v-tools"></dd></div>
-      </dl>
-    </div>
-  </div>
-</dialog>
-
-<script>
-  document.getElementById("y").textContent = new Date().getFullYear();
-  const dlg = document.getElementById("dlg");
-  const img = document.getElementById("v-img");
-  const set = (id, v) => (document.getElementById(id).textContent = v || "");
-  document.querySelectorAll(".tile").forEach(tile => {
-    tile.addEventListener("click", () => {
-      const d = tile.dataset;
-      set("v-title", d.title); set("v-desc", d.desc); set("v-type", d.type);
-      set("v-year", d.year); set("v-loc", d.loc); set("v-role", d.role); set("v-tools", d.tools);
-      img.hidden = false; img.alt = d.title; img.onerror = () => (img.hidden = true); img.src = d.img;
-      dlg.showModal();
-    });
-  });
-  document.getElementById("close").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-</script>
+<script src="assets/js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
