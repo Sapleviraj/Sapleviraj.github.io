@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Computational Designer &amp; Fabricator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="section-nav" aria-label="Main sections">
+    <div class="container">
+      <a href="index.html" class="nav-item" data-section="home">Home</a>
+      <a href="work.html" class="nav-item" data-section="work">Work</a>
+      <a href="about.html" class="nav-item" data-section="about">About</a>
+      <a href="contact.html" class="nav-item active" data-section="contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="swipe-section" id="section-contact">
+      <div class="page-header">
+        <div class="container">
+          <span class="section-kicker">Get in Touch</span>
+          <h1>Let's Build Something</h1>
+        </div>
+      </div>
+
+      <section class="contact-content">
+        <div class="container">
+          <div class="contact-info">
+            <p>
+              I'm available for computational design, fabrication, and custom
+              software projects. Feel free to reach out by email or connect on
+              LinkedIn.
+            </p>
+            <ul class="contact-links">
+              <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+              <li><a href="#" target="_blank">LinkedIn</a></li>
+              <li><a href="#" target="_blank">Instagram</a></li>
+            </ul>
+            <p class="availability">Currently available for new projects.</p>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form class="contact-form">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="project">Project Type</label>
+                <select id="project" name="project">
+                  <option value="">Select a type</option>
+                  <option value="computational-design">Computational Design</option>
+                  <option value="digital-fabrication">Digital Fabrication</option>
+                  <option value="custom-software">Custom Software</option>
+                  <option value="installation">Installation / Prototype</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
