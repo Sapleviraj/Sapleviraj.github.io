@@ -1,201 +1,374 @@
-/**
- * Main JavaScript for Saple Viraj Portfolio
- * Vanilla JS, no dependencies
- */
+// Portfolio site interactions
+// - Swipeable section navigation (keyboard arrows + touch swipe)
+// - Project carousel on home page
+// - Hero canvas generative sketch
+// - Contact form feedback
+// - Active nav highlighting
 
-(function() {
-  'use strict';
+document.addEventListener("DOMContentLoaded", () => {
+  initSwipeNavigation();
+  initProjectCarousel();
+  initHeroCanvas();
+  initContactForm();
+  highlightActiveNav();
+});
 
-  // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        const headerHeight = document.querySelector('header.top')?.offsetHeight || 0;
-        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-      }
-    });
+// --- Swipeable section navigation ---
+function initSwipeNavigation() {
+  const pages = [
+    { name: "Home", file: "index.html", section: "home" },
+    { name: "Work", file: "work.html", section: "work" },
+    { name: "About", file: "about.html", section: "about" },
+    { name: "Contact", file: "contact.html", section: "contact" },
+  ];
+
+  const currentFile = window.location.pathname.split("/").pop() || "index.html";
+  const currentIndex = pages.findIndex((p) => p.file === currentFile);
+  if (currentIndex === -1) return;
+
+  const goTo = (index) => {
+    if (index < 0 || index >= pages.length) return;
+    window.location.href = pages[index].file;
+  };
+
+  // Keyboard arrows
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      goTo(currentIndex + 1);
+    } else if (e.key === "ArrowLeft") {
+      goTo(currentIndex - 1);
+    }
   });
 
-  // ===== ACTIVE NAV HIGHLIGHTING =====
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  // Touch swipe
+  let startX = 0;
+  let startY = 0;
 
-  function updateActiveNav() {
-    const scrollPos = window.scrollY + 120;
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.setAttribute('aria-current', link.getAttribute('href') === '#' + id ? 'page' : 'false');
-        });
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      if (!startX || !startY) return;
+      const endX = e.changedTouches[0].clientX;
+      const endY = e.changedTouches[0].clientY;
+      const diffX = endX - startX;
+      const diffY = endY - startY;
+
+      // Only trigger if horizontal swipe is dominant
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 60) {
+        fadeHint();
+        if (diffX > 0) {
+          goTo(currentIndex - 1); // swipe right → previous
+        } else {
+          goTo(currentIndex + 1); // swipe left → next
+        }
+      }
+
+      startX = 0;
+      startY = 0;
+    },
+    { passive: true }
+  );
+}
+
+// --- Project Carousel (Home page) - Centered Cover Flow ---
+function initProjectCarousel() {
+  const track = document.getElementById("carouselTrack");
+  const prevBtn = document.getElementById("carouselPrev");
+  const nextBtn = document.getElementById("carouselNext");
+  const dotsContainer = document.getElementById("carouselDots");
+
+  if (!track) return;
+
+  const tiles = Array.from(track.querySelectorAll(".project-tile"));
+  const tileCount = tiles.length;
+  let currentIndex = 0;
+  let isAnimating = false;
+
+  // Create dots
+  if (dotsContainer) {
+    dotsContainer.innerHTML = "";
+    for (let i = 0; i < tileCount; i++) {
+      const dot = document.createElement("button");
+      dot.className = "carousel-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to project ${i + 1}`);
+      dot.addEventListener("click", () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  const dots = dotsContainer ? dotsContainer.querySelectorAll(".carousel-dot") : [];
+
+  function updateDots() {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+  }
+
+  function updateTilePositions() {
+    tiles.forEach((tile, i) => {
+      let pos = i - currentIndex;
+
+      // Wrap around for circular behavior
+      if (pos > Math.floor(tileCount / 2)) {
+        pos -= tileCount;
+      } else if (pos < -Math.floor(tileCount / 2)) {
+        pos += tileCount;
+      }
+
+      tile.dataset.pos = pos;
+
+      // Manage pointer events
+      if (pos === 0) {
+        tile.style.pointerEvents = "auto";
+      } else if (Math.abs(pos) <= 2) {
+        tile.style.pointerEvents = "auto";
+      } else {
+        tile.style.pointerEvents = "none";
       }
     });
   }
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
+  function goToSlide(index, direction = "auto") {
+    if (isAnimating) return;
 
-  // ===== HEADER SHADOW ON SCROLL =====
-  const header = document.querySelector('header.top');
-  let lastScroll = 0;
-  function handleHeaderScroll() {
-    const currentScroll = window.pageYOffset;
-    if (currentScroll > 20) {
-      header.style.boxShadow = '0 4px 24px rgba(0,0,0,0.06)';
+    // Handle circular wrapping
+    if (index < 0) index = tileCount - 1;
+    if (index >= tileCount) index = 0;
+
+    // Determine shortest direction for circular carousel
+    if (direction === "auto") {
+      const forwardDist = (index - currentIndex + tileCount) % tileCount;
+      const backwardDist = (currentIndex - index + tileCount) % tileCount;
+
+      // If we're at edges and going the "long way" around, allow it for circular feel
+      // But prefer shorter distance
+    }
+
+    currentIndex = index;
+    isAnimating = true;
+
+    updateTilePositions();
+    updateDots();
+    updateButtons();
+
+    // Re-enable interaction after animation
+    setTimeout(() => {
+      isAnimating = false;
+    }, 800);
+  }
+
+  function updateButtons() {
+    // In circular carousel, buttons are never disabled
+    // But we can add visual feedback
+    if (prevBtn) prevBtn.disabled = false;
+    if (nextBtn) nextBtn.disabled = false;
+  }
+
+  // Button handlers - circular navigation
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      const nextIndex = (currentIndex - 1 + tileCount) % tileCount;
+      goToSlide(nextIndex, "prev");
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      const nextIndex = (currentIndex + 1) % tileCount;
+      goToSlide(nextIndex, "next");
+    });
+  }
+
+  // Keyboard navigation
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      const nextIndex = (currentIndex + 1) % tileCount;
+      goToSlide(nextIndex, "next");
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      const nextIndex = (currentIndex - 1 + tileCount) % tileCount;
+      goToSlide(nextIndex, "prev");
+    }
+  });
+
+  // Touch swipe on carousel viewport
+  let startX = 0;
+  let startY = 0;
+
+  const viewport = track.closest(".carousel-viewport") || track.parentElement;
+
+  viewport.addEventListener(
+    "touchstart",
+    (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  viewport.addEventListener(
+    "touchend",
+    (e) => {
+      if (!startX || !startY) return;
+      const endX = e.changedTouches[0].clientX;
+      const endY = e.changedTouches[0].clientY;
+      const diffX = endX - startX;
+      const diffY = endY - startY;
+
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+        if (diffX > 0) {
+          // Swipe right -> previous
+          const nextIndex = (currentIndex - 1 + tileCount) % tileCount;
+          goToSlide(nextIndex, "prev");
+        } else {
+          // Swipe left -> next
+          const nextIndex = (currentIndex + 1) % tileCount;
+          goToSlide(nextIndex, "next");
+        }
+      }
+
+      startX = 0;
+      startY = 0;
+    },
+    { passive: true }
+  );
+
+  // Click on neighbor tiles to navigate
+  tiles.forEach((tile, i) => {
+    tile.addEventListener("click", (e) => {
+      // Don't navigate if clicking on a link inside
+      if (e.target.closest("a")) return;
+
+      const pos = parseInt(tile.dataset.pos, 10);
+      if (pos === 1 || pos === -1) {
+        // Click on immediate neighbor -> go to that tile
+        goToSlide(i);
+      } else if (pos === 2 || pos === -2) {
+        // Click on second neighbor -> go one step toward it
+        if (pos > 0) {
+          goToSlide((currentIndex + 1) % tileCount);
+        } else {
+          goToSlide((currentIndex - 1 + tileCount) % tileCount);
+        }
+      }
+    });
+  });
+
+  // Initial state
+  updateTilePositions();
+  updateButtons();
+}
+
+// --- Hero canvas: subtle generative line field ---
+function initHeroCanvas() {
+  const canvas = document.getElementById("heroCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  let particles = [];
+
+  function resize() {
+    width = canvas.parentElement.clientWidth || window.innerWidth;
+    height = canvas.parentElement.clientHeight || 400;
+    canvas.width = width;
+    canvas.height = height;
+    initParticles();
+  }
+
+  function initParticles() {
+    particles = [];
+    const count = Math.floor((width * height) / 12000);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() * 2 + 1,
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.strokeStyle = "rgba(10, 10, 10, 0.06)";
+    ctx.lineWidth = 0.5;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(10, 10, 10, 0.15)";
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  draw();
+}
+
+// --- Contact form: simple feedback ---
+function initContactForm() {
+  const form = document.querySelector(".contact-form");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.textContent = "Message Sent";
+    btn.style.background = "#0a0a0a";
+    setTimeout(() => {
+      btn.textContent = originalText;
+      form.reset();
+    }, 2000);
+  });
+}
+
+// --- Highlight active nav item based on current page ---
+function highlightActiveNav() {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const navItems = document.querySelectorAll(".nav-item");
+
+  navItems.forEach((item) => {
+    const href = item.getAttribute("href");
+    if (href === currentPage) {
+      item.classList.add("active");
     } else {
-      header.style.boxShadow = 'none';
-    }
-    lastScroll = currentScroll;
-  }
-  window.addEventListener('scroll', handleHeaderScroll, { passive: true });
-
-  // ===== PROJECT FILTERING (for work.html) =====
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectTiles = document.querySelectorAll('[data-status-grid] .tile');
-
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      document.querySelectorAll('[data-status-grid]').forEach(grid => {
-        const gridStatus = grid.dataset.statusGrid;
-        const shouldShow = filter === 'all' || filter === gridStatus;
-        grid.style.display = shouldShow ? 'grid' : 'none';
-      });
-    });
-  });
-
-  // ===== IMAGE LAZY LOADING =====
-  if ('IntersectionObserver' in window) {
-    const imgObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          if (img.dataset.src) {
-            img.src = img.dataset.src;
-            img.removeAttribute('data-src');
-          }
-          img.classList.add('loaded');
-          observer.unobserve(img);
-        }
-      });
-    }, { rootMargin: '100px 0px', threshold: 0.01 });
-
-    document.querySelectorAll('img[data-src]').forEach(img => imgObserver.observe(img));
-  }
-
-  // ===== THEME TOGGLE (optional - for future dark/light toggle) =====
-  function initThemeToggle() {
-    const toggle = document.querySelector('[data-theme-toggle]');
-    if (!toggle) return;
-
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-
-    document.documentElement.setAttribute('data-theme', initialTheme);
-    toggle.setAttribute('aria-pressed', initialTheme === 'dark');
-
-    toggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      toggle.setAttribute('aria-pressed', next === 'dark');
-    });
-  }
-  initThemeToggle();
-
-  // ===== EXTERNAL LINKS: ADD REL=NOOPENER =====
-  document.querySelectorAll('a[href^="http"]').forEach(link => {
-    if (!link.hostname.includes(window.location.hostname)) {
-      link.setAttribute('rel', 'noopener noreferrer');
+      item.classList.remove("active");
     }
   });
-
-  // ===== COPY EMAIL TO CLIPBOARD =====
-  document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
-    link.addEventListener('click', function(e) {
-      if (navigator.clipboard && e.ctrlKey) {
-        e.preventDefault();
-        const email = this.href.replace('mailto:', '');
-        navigator.clipboard.writeText(email).then(() => {
-          const original = this.textContent;
-          this.textContent = 'Copied!';
-          setTimeout(() => this.textContent = original, 2000);
-        });
-      }
-    });
-  });
-
-  // ===== SCROLL REVEAL ANIMATIONS =====
-  const revealElements = document.querySelectorAll('.block, .status-section, .tile, .about-grid > *, .newsletter, .cv-section, .content-grid > *, .project-gallery .gallery-item');
-
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    revealElements.forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-      revealObserver.observe(el);
-    });
-  } else {
-    revealElements.forEach(el => {
-      el.style.opacity = '1';
-      el.style.transform = 'translateY(0)';
-    });
-  }
-
-  // ===== KEYBOARD NAVIGATION FOR PROJECT GRIDS =====
-  document.querySelectorAll('.grid').forEach(grid => {
-    const tiles = grid.querySelectorAll('.tile');
-    tiles.forEach((tile, index) => {
-      tile.addEventListener('keydown', (e) => {
-        let targetIndex = index;
-        if (e.key === 'ArrowRight') targetIndex = (index + 1) % tiles.length;
-        else if (e.key === 'ArrowLeft') targetIndex = (index - 1 + tiles.length) % tiles.length;
-        else if (e.key === 'ArrowDown') targetIndex = Math.min(index + 3, tiles.length - 1);
-        else if (e.key === 'ArrowUp') targetIndex = Math.max(index - 3, 0);
-        else return;
-
-        e.preventDefault();
-        tiles[targetIndex].focus();
-      });
-    });
-  });
-
-  // ===== PERFORMANCE: PREFETCH LINKS ON HOVER =====
-  let prefetchTimer;
-  document.querySelectorAll('a[href$=".html"]').forEach(link => {
-    link.addEventListener('mouseenter', () => {
-      prefetchTimer = setTimeout(() => {
-        const linkEl = document.createElement('link');
-        linkEl.rel = 'prefetch';
-        linkEl.href = link.href;
-        document.head.appendChild(linkEl);
-      }, 200);
-    });
-    link.addEventListener('mouseleave', () => {
-      clearTimeout(prefetchTimer);
-    });
-  });
-
-})();
+}
